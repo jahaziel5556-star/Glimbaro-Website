@@ -30,6 +30,7 @@ button { font: inherit; }
 /* Header */
 .site-header { height: 88px; padding: 0 clamp(24px, 5vw, 84px); display: flex; align-items: center; justify-content: space-between; background: rgba(255,253,248,.94); border-bottom: 1px solid var(--line); position: relative; z-index: 40; backdrop-filter: blur(16px); }
 .brand { display: inline-flex; align-items: center; gap: 12px; }
+.brand-logo { width: 150px; height: 70px; object-fit: contain; object-position: left center; }
 .brand-mark { width: 44px; height: 44px; border-radius: 50% 50% 50% 12%; display: grid; place-items: center; color: var(--paper); background: var(--green); font-family: var(--font-display); font-size: 22px; font-weight: 800; transform: rotate(-5deg); }
 .brand-copy { display: flex; flex-direction: column; line-height: 1; }
 .brand-copy strong, .footer-brand strong { font-family: var(--font-display); font-size: 16px; letter-spacing: .08em; }
@@ -37,6 +38,11 @@ button { font: inherit; }
 .site-header nav { display: flex; align-items: center; gap: clamp(18px, 2.7vw, 42px); font-size: 13px; font-weight: 700; }
 .site-header nav > a:not(.nav-whatsapp) { transition: color .25s; }
 .site-header nav > a:not(.nav-whatsapp):hover, .site-header nav > a.active { color: var(--green); }
+.site-header .nav-service { min-height: 40px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; transition: color .25s, background .25s, border-color .25s, transform .25s; }
+.site-header .nav-service > span { font-size: 10px; }
+.site-header .nav-service:hover { transform: translateY(-2px); }
+.site-header .nav-pest:hover, .site-header .nav-pest.active { color: white !important; background: #bc0d00; border-color: #bc0d00; }
+.site-header .nav-guest:hover, .site-header .nav-guest.active { color: var(--ink) !important; background: var(--gold); border-color: var(--gold); }
 .nav-phone { display: flex; align-items: center; gap: 8px; padding-left: 24px; border-left: 1px solid var(--line); }
 .nav-whatsapp { display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; background: var(--green); color: white; transition: transform .25s, background .25s; }
 .nav-whatsapp:hover { transform: translateY(-2px); background: var(--green-dark); }
@@ -114,6 +120,7 @@ h1 em, h2 em { font-family: Georgia, serif; font-weight: 400; }
 /* Service hero */
 .service-hero { min-height: 760px; display: grid; grid-template-columns: 53% 47%; color: white; background: var(--green-dark); }
 .service-hero-copy { padding: 42px clamp(28px, 6vw, 100px) 70px; align-self: center; }
+.pest-hero-logo { width: 205px; height: 112px; object-fit: contain; object-position: left center; margin: -42px 0 14px; padding: 10px 13px; background: rgba(255,255,255,.96); border-radius: 3px; }
 .service-hero-copy h1 { margin: 0; font-size: clamp(62px, 7vw, 106px); line-height: .88; }
 .service-hero-copy h1 em { color: var(--gold); }
 .hero-copy { max-width: 590px; margin: 29px 0 0; color: rgba(255,255,255,.7); font-size: 16px; line-height: 1.65; }
@@ -286,6 +293,7 @@ h1 em, h2 em { font-family: Georgia, serif; font-weight: 400; }
   .site-header nav { position: fixed; visibility: hidden; opacity: 0; inset: 0; min-height: 100vh; padding: 120px 30px 40px; background: var(--green-dark); color: white; flex-direction: column; align-items: flex-start; gap: 22px; transform: translateY(-12px); transition: .3s; }
   .site-header nav.nav-open { visibility: visible; opacity: 1; transform: none; }
   .site-header nav > a { font-family: var(--font-display); font-size: 28px; }
+  .site-header nav .nav-service { width: 100%; min-height: 58px; padding: 0 20px; border-color: rgba(255,255,255,.2); justify-content: space-between; }
   .site-header nav .nav-phone { margin-top: auto; padding-left: 0; border: 0; font-size: 18px; }
   .site-header nav .nav-whatsapp { font-family: var(--font-body); font-size: 14px; }
   .section, .pests-band, .amenities-section { padding: 80px 24px; }
@@ -311,6 +319,7 @@ h1 em, h2 em { font-family: Georgia, serif; font-weight: 400; }
 
 @media (max-width: 640px) {
   .brand-mark { width: 39px; height: 39px; font-size: 19px; }
+  .brand-logo { width: 126px; height: 63px; }
   .home-hero { min-height: auto; padding: 45px 16px 0; }
   .home-intro h1 { font-size: 55px; }
   .choice-grid { grid-template-columns: 1fr; }

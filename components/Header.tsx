@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -13,8 +14,11 @@ export function Header({ variant = "default" }: { variant?: "home" | "default" }
   return (
     <header className={`site-header ${variant === "home" ? "header-home" : ""}`}>
       <Link className="brand" href="/" aria-label="Glimbaro International home">
-        <span className="brand-mark">G</span>
-        <span className="brand-copy"><strong>GLIMBARO</strong><small>INTERNATIONAL</small></span>
+        <img
+          className="brand-logo"
+          src="https://www.glimbaro.com/img/vectors/glimbaro-logo-text-brown.svg"
+          alt="Glimbaro Pest Control"
+        />
       </Link>
 
       <button className="menu-toggle" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>
@@ -22,8 +26,8 @@ export function Header({ variant = "default" }: { variant?: "home" | "default" }
       </button>
 
       <nav id="site-menu" className={open ? "nav-open" : ""} aria-label="Main navigation">
-        <Link className={pathname === "/pest-control" ? "active" : ""} href="/pest-control" onClick={() => setOpen(false)}>Pest control</Link>
-        <Link className={pathname === "/guest-house" ? "active" : ""} href="/guest-house" onClick={() => setOpen(false)}>Guest house</Link>
+        <Link className={`nav-service nav-pest ${pathname === "/pest-control" ? "active" : ""}`} href="/pest-control" onClick={() => setOpen(false)}><span aria-hidden="true">✦</span> Pest control</Link>
+        <Link className={`nav-service nav-guest ${pathname === "/guest-house" ? "active" : ""}`} href="/guest-house" onClick={() => setOpen(false)}><span aria-hidden="true">⌂</span> Guest house</Link>
         <a className="nav-phone" href="tel:+18694652935"><PhoneIcon /> <span>(869) 465-2935</span></a>
         <a className="nav-whatsapp" href={whatsapp} target="_blank" rel="noreferrer"><WhatsAppIcon /> <span>WhatsApp</span></a>
       </nav>
