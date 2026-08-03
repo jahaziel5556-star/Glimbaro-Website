@@ -15,17 +15,17 @@
 }
 
 .pest-page {
-  --green: #b51208;
-  --green-dark: #4a0f0b;
-  --green-black: #260805;
-  --lime: #b68d61;
-  --gold: #b68d61;
-  --gold-bright: #d8b98f;
-  --cream: #f7eee9;
-  --paper: #fffaf6;
-  --ink: #251715;
-  --muted: #7c6b66;
-  --line: rgba(74, 15, 11, .16);
+  --green: #b80f03;
+  --green-dark: #29211e;
+  --green-black: #181311;
+  --lime: #ad8962;
+  --gold: #bd9870;
+  --gold-bright: #ddc3a3;
+  --cream: #f4f0eb;
+  --paper: #fffdf9;
+  --ink: #211b18;
+  --muted: #716a64;
+  --line: rgba(33, 27, 24, .15);
 }
 
 .guest-page {
@@ -166,7 +166,7 @@ h1 em, h2 em { font-family: Georgia, serif; font-weight: 400; }
 /* Service hero */
 .service-hero { min-height: 760px; display: grid; grid-template-columns: 53% 47%; color: white; background: var(--green-dark); }
 .service-hero-copy { padding: 42px clamp(28px, 6vw, 100px) 70px; align-self: center; }
-.pest-hero-logo { width: 224px; height: 122px; object-fit: contain; object-position: left center; margin: -42px 0 14px; padding: 10px 13px; background: rgba(255,255,255,.97); border-radius: 3px; box-shadow: 0 14px 30px rgba(40,7,4,.18); }
+.pest-hero-logo { display: block; width: clamp(290px, 31vw, 430px); height: auto; object-fit: contain; object-position: left center; margin: -64px 0 22px; }
 .service-hero-copy h1 { margin: 0; font-size: clamp(62px, 7vw, 106px); line-height: .88; }
 .service-hero-copy h1 em { color: var(--gold); }
 .hero-copy { max-width: 590px; margin: 29px 0 0; color: rgba(255,255,255,.7); font-size: 16px; line-height: 1.65; }
@@ -380,8 +380,13 @@ h1 em, h2 em { font-family: Georgia, serif; font-weight: 400; }
   .home-proof .proof-center { border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .home-statement { padding: 90px 20px; }
   .section-header h2, .intro-heading h2 { font-size: 50px; }
-  .service-hero-copy h1 { font-size: 61px; }
+  .service-hero-copy { width: 100%; min-width: 0; max-width: 100vw; }
+  .service-hero-copy h1 { font-size: clamp(50px, 15vw, 61px); }
   .service-hero-copy .back-link, .guest-hero-main .back-link { margin-bottom: 48px; }
+  .pest-hero-logo { width: min(100%, 340px); margin: 0 0 24px; }
+  .service-hero-copy .hero-actions { flex-direction: column; align-items: stretch; }
+  .service-hero-copy .hero-copy, .service-hero-copy .hero-actions { min-width: 0; max-width: 100%; }
+  .service-hero-copy .hero-actions .button { width: auto; min-width: 0; justify-content: center; white-space: normal; text-align: center; }
   .service-hero-media { min-height: 400px; }
   .experience-badge { width: 120px; height: 120px; left: 14px; bottom: 18px; }
   .experience-badge strong { font-size: 38px; }

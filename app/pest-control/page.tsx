@@ -35,7 +35,7 @@ export default function PestControlPage() {
       <section className="service-hero pest-hero">
         <div className="service-hero-copy page-enter">
           <SmoothLink className="back-link" href="/"><ArrowIcon /> Back to Glimbaro</SmoothLink>
-          <img className="pest-hero-logo" src="/glimbaro-logo-pest.png" alt="Glimbaro Pest Control" />
+          <img className="pest-hero-logo" src="/glimbaro-logo-dark.svg" alt="Glimbaro Pest Control" />
           <p className="eyebrow light"><span /> Pest Control · St. Kitts &amp; Nevis</p>
           <h1>Protection that<br /><em>doesn&apos;t quit.</em></h1>
           <p className="hero-copy">Comprehensive pest solutions for your family, your home, and your business—backed by local knowledge since 1985.</p>

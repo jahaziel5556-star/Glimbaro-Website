@@ -17,7 +17,7 @@ export function Header({ variant = "default" }: { variant?: "home" | "default" }
       <SmoothLink className="brand" href="/" aria-label="Glimbaro International home">
         <img
           className="brand-logo"
-          src={guestTheme ? "/glimbaro-logo-general.png" : "/glimbaro-logo-pest.png"}
+          src="/glimbaro-logo-light.svg"
           alt="Glimbaro Pest Control"
         />
       </SmoothLink>

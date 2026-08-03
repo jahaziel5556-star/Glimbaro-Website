@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="footer-top">
         <div className="footer-brand">
-          <img src="/glimbaro-logo-general.png" alt="Glimbaro Pest Control" />
+          <img src="/glimbaro-logo-dark.svg" alt="Glimbaro Pest Control" />
         </div>
         <p>Care, comfort &amp; protection<br />across St. Kitts &amp; Nevis.</p>
         <a className="footer-phone" href="tel:+18694652935"><PhoneIcon /> (869) 465-2935</a>
