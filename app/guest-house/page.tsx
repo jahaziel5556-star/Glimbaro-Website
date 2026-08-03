@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { ArrowIcon, FridgeIcon, MapPinIcon, MicrowaveIcon, PalmIcon, TvIcon, WhatsAppIcon, WifiIcon } from "@/components/Icons";
+import { AirConditioningIcon, ArrowIcon, FridgeIcon, MapPinIcon, MicrowaveIcon, PalmIcon, TvIcon, WhatsAppIcon, WifiIcon } from "@/components/Icons";
 import { SmoothLink } from "@/components/SmoothLink";
 
 export const metadata: Metadata = {
@@ -78,6 +78,7 @@ export default function GuestHousePage() {
           <article><TvIcon /><span>02</span><h3>Smart TV</h3></article>
           <article><FridgeIcon /><span>03</span><h3>Mini fridge</h3></article>
           <article><MicrowaveIcon /><span>04</span><h3>Microwave</h3></article>
+          <article><AirConditioningIcon /><span>05</span><h3>Air conditioning</h3></article>
         </div>
       </section>
 

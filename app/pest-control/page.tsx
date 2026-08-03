@@ -23,7 +23,7 @@ const services = [
   ["09", "Barrier treatment", "Interior and exterior defense against common pests."],
 ];
 
-const pests = ["Termites", "Rodents", "Roaches", "Ants", "Mosquitoes", "Bats", "Bed bugs", "Beetles", "Fleas", "Ticks", "Centipedes", "Millipedes", "Crickets", "Scorpions", "Spiders"];
+const pests = ["Termites", "Rodents", "Roaches", "Ants", "Mosquitoes", "Bats", "Bed bugs", "Beetles", "Fleas", "Ticks", "Centipedes", "Millipedes", "Crickets", "Spiders"];
 
 const pestWhatsapp = "https://wa.me/18696630777?text=Hello%20Glimbaro%2C%20I%27d%20like%20help%20with%20a%20pest-control%20problem.";
 

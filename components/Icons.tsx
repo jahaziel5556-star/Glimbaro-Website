@@ -44,6 +44,10 @@ export function MicrowaveIcon({ className }: IconProps) {
   return <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" stroke="currentColor" strokeWidth="1.6" /><rect x="5" y="8" width="10" height="8" rx="1" stroke="currentColor" strokeWidth="1.4" /><circle cx="18" cy="9" r="1" fill="currentColor" /><circle cx="18" cy="13" r="1" fill="currentColor" /></svg>;
 }
 
+export function AirConditioningIcon({ className }: IconProps) {
+  return <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="8" rx="2" stroke="currentColor" strokeWidth="1.6" /><path d="M7 9h10M8 15c0 2-1.5 2-1.5 4M12 15c0 2-1.5 2-1.5 4M16 15c0 2-1.5 2-1.5 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>;
+}
+
 export function ClockIcon({ className }: IconProps) {
   return <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6" /><path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
