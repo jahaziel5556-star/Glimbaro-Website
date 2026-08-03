@@ -1,10 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ArrowIcon, BugIcon, PhoneIcon, ShieldIcon, WhatsAppIcon } from "@/components/Icons";
+import { SmoothLink } from "@/components/SmoothLink";
 
 export const metadata: Metadata = {
   title: "Pest Control in St. Kitts & Nevis",
@@ -34,8 +34,8 @@ export default function PestControlPage() {
 
       <section className="service-hero pest-hero">
         <div className="service-hero-copy page-enter">
-          <Link className="back-link" href="/"><ArrowIcon /> Back to Glimbaro</Link>
-          <img className="pest-hero-logo" src="https://www.glimbaro.com/img/vectors/glimbaro-logo-text-brown.svg" alt="Glimbaro Pest Control" />
+          <SmoothLink className="back-link" href="/"><ArrowIcon /> Back to Glimbaro</SmoothLink>
+          <img className="pest-hero-logo" src="/glimbaro-logo-pest.png" alt="Glimbaro Pest Control" />
           <p className="eyebrow light"><span /> Pest Control · St. Kitts &amp; Nevis</p>
           <h1>Protection that<br /><em>doesn&apos;t quit.</em></h1>
           <p className="hero-copy">Comprehensive pest solutions for your family, your home, and your business—backed by local knowledge since 1985.</p>

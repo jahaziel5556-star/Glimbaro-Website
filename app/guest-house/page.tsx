@@ -1,10 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ArrowIcon, FridgeIcon, MapPinIcon, MicrowaveIcon, PalmIcon, TvIcon, WhatsAppIcon, WifiIcon } from "@/components/Icons";
+import { SmoothLink } from "@/components/SmoothLink";
 
 export const metadata: Metadata = {
   title: "Guest House in Basseterre, St. Kitts",
@@ -18,7 +18,7 @@ const roomTypes = [
   { title: "Apartment", label: "More room for a longer stay", image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85", message: "Apartment" },
 ];
 
-const directions = "https://www.google.com/maps/search/?api=1&query=Cayon+Street%2C+Basseterre%2C+St+Kitts";
+const directions = "https://maps.app.goo.gl/dkVjtrTiGmekdfyz7";
 
 export default function GuestHousePage() {
   return (
@@ -27,7 +27,7 @@ export default function GuestHousePage() {
 
       <section className="guest-hero">
         <div className="guest-hero-main page-enter">
-          <Link className="back-link" href="/"><ArrowIcon /> Back to Glimbaro</Link>
+          <SmoothLink className="back-link" href="/"><ArrowIcon /> Back to Glimbaro</SmoothLink>
           <p className="eyebrow"><span /> Guest House · Basseterre</p>
           <h1>Stay close.<br /><em>Feel at ease.</em></h1>
           <p>A straightforward, comfortable place to stay in the heart of Basseterre—with the essentials covered.</p>

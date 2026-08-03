@@ -1,8 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
-import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ArrowIcon, BugIcon, PalmIcon, ShieldIcon } from "@/components/Icons";
+import { SmoothLink } from "@/components/SmoothLink";
 
 export default function Home() {
   return (
@@ -22,7 +22,7 @@ export default function Home() {
         </div>
 
         <div className="choice-grid" aria-label="Choose a Glimbaro service">
-          <Link className="choice-card choice-pest" href="/pest-control">
+          <SmoothLink className="choice-card choice-pest" href="/pest-control">
             <img
               src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1400&q=85"
               alt="Bright, protected modern home"
@@ -35,9 +35,9 @@ export default function Home() {
               <strong>Pest<br />Control</strong>
               <span className="choice-action">Explore services <ArrowIcon /></span>
             </span>
-          </Link>
+          </SmoothLink>
 
-          <Link className="choice-card choice-guest" href="/guest-house">
+          <SmoothLink className="choice-card choice-guest" href="/guest-house">
             <img
               src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"
               alt="Warm and comfortable guest-house interior"
@@ -50,7 +50,7 @@ export default function Home() {
               <strong>Guest<br />House</strong>
               <span className="choice-action">Discover your stay <ArrowIcon /></span>
             </span>
-          </Link>
+          </SmoothLink>
         </div>
 
         <div className="home-proof">
