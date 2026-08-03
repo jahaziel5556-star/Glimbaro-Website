@@ -166,7 +166,7 @@ h1 em, h2 em { font-family: Georgia, serif; font-weight: 400; }
 /* Service hero */
 .service-hero { min-height: 760px; display: grid; grid-template-columns: 53% 47%; color: white; background: var(--green-dark); }
 .service-hero-copy { padding: 42px clamp(28px, 6vw, 100px) 70px; align-self: center; }
-.pest-hero-logo { display: block; width: clamp(290px, 31vw, 430px); height: auto; object-fit: contain; object-position: left center; margin: -64px 0 22px; }
+.pest-hero-logo { display: block; width: clamp(290px, 31vw, 430px); height: auto; object-fit: contain; object-position: left center; margin: -64px 0 22px; padding: 0 !important; background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
 .service-hero-copy h1 { margin: 0; font-size: clamp(62px, 7vw, 106px); line-height: .88; }
 .service-hero-copy h1 em { color: var(--gold); }
 .hero-copy { max-width: 590px; margin: 29px 0 0; color: rgba(255,255,255,.7); font-size: 16px; line-height: 1.65; }
