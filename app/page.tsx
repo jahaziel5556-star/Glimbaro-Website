@@ -13,7 +13,7 @@ export default function Home() {
         <div className="orb orb-one" aria-hidden="true" />
         <div className="orb orb-two" aria-hidden="true" />
         <div className="home-intro page-enter">
-          <p className="eyebrow"><span /> Two sides. One trusted name.</p>
+          <p className="eyebrow">Two sides. One trusted name.</p>
           <h1 id="home-title">Care, comfort<br />&amp; <em>protection.</em></h1>
           <p className="home-lead">
             From safeguarding homes and businesses to welcoming guests in Basseterre,
@@ -28,7 +28,6 @@ export default function Home() {
               alt="Bright, protected modern home"
             />
             <span className="choice-overlay" />
-            <span className="choice-index">01</span>
             <span className="choice-icon"><ShieldIcon /></span>
             <span className="choice-content">
               <span className="choice-label">Protect your space</span>
@@ -43,7 +42,6 @@ export default function Home() {
               alt="Warm and comfortable guest-house interior"
             />
             <span className="choice-overlay" />
-            <span className="choice-index">02</span>
             <span className="choice-icon"><PalmIcon /></span>
             <span className="choice-content">
               <span className="choice-label">Stay in Basseterre</span>
@@ -61,7 +59,7 @@ export default function Home() {
       </section>
 
       <section className="home-statement">
-        <p className="eyebrow"><span /> Glimbaro International</p>
+        <p className="eyebrow">Glimbaro International</p>
         <h2>A local name built around <em>peace of mind.</em></h2>
         <p>One trusted company. Two ways to take care of you, your property, and your stay.</p>
       </section>
