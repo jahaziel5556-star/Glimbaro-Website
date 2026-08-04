@@ -8,7 +8,9 @@ import { SmoothLink } from "./SmoothLink";
 
 export function Header({ variant = "default" }: { variant?: "home" | "default" }) {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  const rawPathname = usePathname();
+  const assetBase = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const pathname = assetBase && rawPathname.startsWith(assetBase) ? rawPathname.slice(assetBase.length) || "/" : rawPathname;
   const guestTheme = pathname === "/guest-house";
   const whatsapp = "https://wa.me/18696630777?text=Hello%20Glimbaro%20International%2C%20I%27d%20like%20some%20information.";
 
@@ -17,7 +19,7 @@ export function Header({ variant = "default" }: { variant?: "home" | "default" }
       <SmoothLink className="brand" href="/" aria-label="Glimbaro International home">
         <img
           className="brand-logo"
-          src="/glimbaro-logo-light.svg?v=2"
+          src={`${assetBase}/glimbaro-logo-light.svg?v=2`}
           alt="Glimbaro Pest Control"
         />
       </SmoothLink>

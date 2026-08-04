@@ -4,6 +4,8 @@ import { Header } from "@/components/Header";
 import { ArrowIcon, BugIcon, PalmIcon, ShieldIcon } from "@/components/Icons";
 import { SmoothLink } from "@/components/SmoothLink";
 
+export const dynamic = "force-static";
+
 export default function Home() {
   return (
     <main className="site-shell home-page">

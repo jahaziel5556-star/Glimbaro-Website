@@ -6,6 +6,8 @@ import { Header } from "@/components/Header";
 import { AirConditioningIcon, ArrowIcon, FridgeIcon, MapPinIcon, MicrowaveIcon, PalmIcon, TvIcon, WhatsAppIcon, WifiIcon } from "@/components/Icons";
 import { SmoothLink } from "@/components/SmoothLink";
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: "Guest House in Basseterre, St. Kitts",
   description: "Simple, comfortable guest house rooms and apartments on Cayon Street in Basseterre, St. Kitts. Enquire directly on WhatsApp.",

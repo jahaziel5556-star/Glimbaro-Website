@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { DM_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 
+export const dynamic = "force-static";
+
+const assetBase = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const display = Manrope({
   variable: "--font-display",
   subsets: ["latin"],
@@ -34,7 +38,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_KN",
   },
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: `${assetBase}/favicon.svg` },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

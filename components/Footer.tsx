@@ -5,11 +5,12 @@ import { SmoothLink } from "./SmoothLink";
 const location = "https://maps.app.goo.gl/dkVjtrTiGmekdfyz7";
 
 export function Footer() {
+  const assetBase = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   return (
     <footer className="site-footer">
       <div className="footer-top">
         <div className="footer-brand">
-          <img src="/glimbaro-logo-dark.svg?v=2" alt="Glimbaro Pest Control" />
+          <img src={`${assetBase}/glimbaro-logo-dark.svg?v=2`} alt="Glimbaro Pest Control" />
         </div>
         <p>Care, comfort &amp; protection<br />across St. Kitts &amp; Nevis.</p>
         <a className="footer-phone" href="tel:+18694652935"><PhoneIcon /> (869) 465-2935</a>

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const updated = new Date();
+  const updated = new Date("2026-08-04");
 
   return [
     { url: "https://www.glimbaro.com", lastModified: updated, changeFrequency: "monthly", priority: 1 },

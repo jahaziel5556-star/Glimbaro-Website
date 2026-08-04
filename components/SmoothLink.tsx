@@ -8,10 +8,18 @@ type SmoothLinkProps = Omit<ComponentProps<typeof Link>, "href"> & { href: strin
 
 export function SmoothLink({ href, onClick, ...props }: SmoothLinkProps) {
   const router = useRouter();
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const publicHref = basePath ? `${basePath}${href}` : href;
 
   function navigate(event: MouseEvent<HTMLAnchorElement>) {
     onClick?.(event);
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    if (basePath) {
+      event.preventDefault();
+      window.location.assign(publicHref);
+      return;
+    }
 
     const doc = document as Document & {
       startViewTransition?: (callback: () => void) => { finished: Promise<void> };
@@ -25,5 +33,5 @@ export function SmoothLink({ href, onClick, ...props }: SmoothLinkProps) {
     transition.finished.finally(() => document.documentElement.classList.remove("route-transitioning"));
   }
 
-  return <Link href={href} onClick={navigate} {...props} />;
+  return <Link href={publicHref} onClick={navigate} {...props} />;
 }

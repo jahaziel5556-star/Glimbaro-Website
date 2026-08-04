@@ -6,6 +6,8 @@ import { Header } from "@/components/Header";
 import { ArrowIcon, BugIcon, PhoneIcon, ShieldIcon, WhatsAppIcon } from "@/components/Icons";
 import { SmoothLink } from "@/components/SmoothLink";
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: "Pest Control in St. Kitts & Nevis",
   description: "Comprehensive residential and commercial pest control across St. Kitts & Nevis. Serving the Federation since 1985.",
@@ -28,6 +30,7 @@ const pests = ["Termites", "Rodents", "Roaches", "Ants", "Mosquitoes", "Bats", "
 const pestWhatsapp = "https://wa.me/18696630777?text=Hello%20Glimbaro%2C%20I%27d%20like%20help%20with%20a%20pest-control%20problem.";
 
 export default function PestControlPage() {
+  const assetBase = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   return (
     <main className="site-shell pest-page">
       <Header />
@@ -37,7 +40,7 @@ export default function PestControlPage() {
           <SmoothLink className="back-link" href="/"><ArrowIcon /> Back to Glimbaro</SmoothLink>
           <img
             className="pest-hero-logo"
-            src="/glimbaro-logo-dark.svg?v=2"
+            src={`${assetBase}/glimbaro-logo-dark.svg?v=2`}
             alt="Glimbaro Pest Control"
             style={{ background: "transparent", padding: 0, borderRadius: 0, boxShadow: "none" }}
           />
