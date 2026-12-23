@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
+import { GuestGallery } from "@/components/GuestGallery";
 import { Header } from "@/components/Header";
 import { AirConditioningIcon, ArrowIcon, FridgeIcon, MapPinIcon, MicrowaveIcon, PalmIcon, TvIcon, WhatsAppIcon, WifiIcon } from "@/components/Icons";
 import { SmoothLink } from "@/components/SmoothLink";
@@ -13,11 +14,13 @@ export const metadata: Metadata = {
   description: "Simple, comfortable guest house rooms and apartments on Cayon Street in Basseterre, St. Kitts. Enquire directly on WhatsApp.",
 };
 
+const photos = (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/guest-photos/";
+
 const roomTypes = [
-  { title: "Single Room", label: "A simple space of your own", image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=85", message: "Single%20Room" },
-  { title: "Double Room", label: "Comfort made for two", image: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=85", message: "Double%20Room" },
-  { title: "Patio Room", label: "Step outside and slow down", image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85", message: "Patio%20Room" },
-  { title: "Apartment", label: "More room for a longer stay", image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85", message: "Apartment" },
+  { title: "Single Room", label: "A simple space of your own", message: "Single%20Room" },
+  { title: "Double Room", label: "Comfort made for two", message: "Double%20Room" },
+  { title: "Patio Room", label: "Step outside and slow down", message: "Patio%20Room" },
+  { title: "Apartment", label: "More room for a longer stay", message: "Apartment" },
 ];
 
 const directions = "https://maps.app.goo.gl/dkVjtrTiGmekdfyz7";
@@ -39,7 +42,9 @@ export default function GuestHousePage() {
           </div>
         </div>
         <div className="guest-hero-image">
-          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&q=88" alt="Bright and comfortable guest house interior" />
+          <img src={photos + "entrance.avif"} alt="Front of Glimbaro Guest House on Cayon Street" fetchPriority="high" />
+          <img src={photos + "sunlit.avif"} alt="Sunlit room with two beds" />
+          <img src={photos + "table.avif"} alt="Guest room with a table and chairs" />
         </div>
         <div className="location-card"><MapPinIcon /><div><span>Find us on</span><strong>Cayon Street</strong><small>Basseterre, St. Kitts</small></div><a href={directions} target="_blank" rel="noreferrer" aria-label="Open directions to Cayon Street"><ArrowIcon /></a></div>
       </section>
@@ -57,13 +62,15 @@ export default function GuestHousePage() {
           <p>From a simple single room to an apartment with more breathing space, choose what fits and message us for availability.</p>
         </div>
         <div className="rooms-grid">
-          {roomTypes.map((room) => (
-            <article className="room-card" key={room.title}>
-              <div className="room-image"><img src={room.image} alt={`${room.title} interior`} /></div>
-              <div className="room-copy"><div><p>{room.label}</p><h3>{room.title}</h3></div><div className="room-rate"><span>Rate</span><strong>Ask us</strong></div></div>
-              <a href={`https://wa.me/18696630777?text=Hello%20Glimbaro%2C%20I%27m%20interested%20in%20the%20${room.message}.%20Could%20you%20confirm%20availability%20and%20the%20current%20rate%3F`} target="_blank" rel="noreferrer">Ask about this stay <ArrowIcon /></a>
-            </article>
-          ))}
+          <GuestGallery />
+          <div>
+            {roomTypes.map((room) => (
+              <article className="room-card" key={room.title}>
+                <div className="room-copy"><div><p>{room.label}</p><h3>{room.title}</h3></div><div className="room-rate"><span>Rate</span><strong>Ask us</strong></div></div>
+                <a href={`https://wa.me/18696630777?text=Hello%20Glimbaro%2C%20I%27m%20interested%20in%20the%20${room.message}.%20Could%20you%20confirm%20availability%20and%20the%20current%20rate%3F`} target="_blank" rel="noreferrer">Ask about this stay <ArrowIcon /></a>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -83,10 +90,7 @@ export default function GuestHousePage() {
       </section>
 
       <section className="section location-section">
-        <div className="location-visual">
-          <div className="map-grid" aria-hidden="true"><span className="road road-a" /><span className="road road-b" /><span className="road road-c" /><i><MapPinIcon /></i></div>
-          <div className="map-label"><span>17.300° N · 62.733° W</span><strong>BASSETERRE</strong></div>
-        </div>
+        <img className="location-visual" src={photos + "cayon-street.avif"} alt="Glimbaro Guest House on the left along Cayon Street in Basseterre" loading="lazy" />
         <div className="location-copy">
           <div className="section-kicker">Central Basseterre</div>
           <h2>Close to where<br /><em>you need to be.</em></h2>
@@ -101,7 +105,7 @@ export default function GuestHousePage() {
           { question: "What time is check in and check out?", answer: "Check in begins at 3:00 PM and check out is at 1:00 PM." },
           { question: "How do I check availability?", answer: "Message Glimbaro on WhatsApp at +1 869 663 0777 and include your preferred room type, arrival date, departure date, and number of guests." },
           { question: "Are the prices shown final?", answer: "No." },
-          { question: "Are these photos of the actual rooms?", answer: "No." },
+          { question: "Are these photos of the actual rooms?", answer: "Yes. These photos show Glimbaro Guest House. Room layouts vary, so ask us which room is available for your dates." },
         ]} />
       </section>
 

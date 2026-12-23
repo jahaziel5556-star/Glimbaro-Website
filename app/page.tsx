@@ -40,8 +40,8 @@ export default function Home() {
 
           <SmoothLink className="choice-card choice-guest" href="/guest-house">
             <img
-              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"
-              alt="Warm and comfortable guest-house interior"
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/guest-photos/sunlit.avif`}
+              alt="Sunlit guest room with two beds at Glimbaro"
             />
             <span className="choice-overlay" />
             <span className="choice-icon"><PalmIcon /></span>
