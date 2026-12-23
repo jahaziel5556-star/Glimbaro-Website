@@ -33,7 +33,7 @@ export default function PestControlPage() {
   const assetBase = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   return (
     <main className="site-shell pest-page">
-      <Header />
+      <Header variant="pest" />
 
       <section className="service-hero pest-hero">
         <div className="service-hero-copy page-enter">

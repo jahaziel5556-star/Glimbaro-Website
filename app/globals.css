@@ -69,26 +69,28 @@ button { font: inherit; }
 .brand-copy strong, .footer-brand strong { font-family: var(--font-display); font-size: 16px; letter-spacing: .08em; }
 .brand-copy small, .footer-brand small { margin-top: 4px; font-size: 7px; font-weight: 700; letter-spacing: .32em; color: var(--muted); }
 .site-header nav { display: flex; align-items: center; gap: clamp(18px, 2.7vw, 42px); font-size: 13px; font-weight: 700; }
-.site-header nav > a:not(.nav-whatsapp) { transition: color .25s; }
-.site-header nav > a:not(.nav-whatsapp):hover, .site-header nav > a.active { color: var(--green); }
-.site-header .nav-service { min-height: 40px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; transition: color .25s, background .25s, border-color .25s, transform .25s; }
-.site-header .nav-service > span { font-size: 10px; }
-.service-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-.pest-dot { background: #b51208; }
-.guest-dot { background: #3a83b4; }
-.nav-pest.active .pest-dot, .nav-pest:hover .pest-dot { background: white; }
-.nav-guest.active .guest-dot, .nav-guest:hover .guest-dot { background: var(--ink); }
-.site-header .nav-service:hover { transform: translateY(-2px); }
-.site-header .nav-pest:hover, .site-header .nav-pest.active { color: white !important; background: #bc0d00; border-color: #bc0d00; }
-.site-header .nav-guest:hover, .site-header .nav-guest.active { color: var(--ink) !important; background: var(--gold); border-color: var(--gold); }
-.site-header.header-guest { color: white; background: rgba(18,62,99,.98); border-bottom-color: rgba(255,255,255,.16); }
-.header-guest .brand-logo { width: 158px; }
-.header-guest .nav-service { border-color: rgba(255,255,255,.28); }
-.header-guest .nav-phone { border-left-color: rgba(255,255,255,.22); }
-.header-guest .nav-phone:hover { color: white !important; }
-.header-guest .nav-whatsapp { color: var(--ink); background: var(--gold); }
-.header-guest .menu-toggle { background: white; }
-.header-guest .menu-toggle i { background: var(--green-dark); }
+.nav-service {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  letter-spacing: -.015em;
+  white-space: nowrap;
+}
+.nav-service::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 3px;
+  height: 2px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s ease-out;
+}
+.nav-service:is(:hover, :focus-visible, [aria-current])::after { transform: scaleX(1); }
+.nav-service[aria-current], .nav-phone:hover { color: var(--green); }
+.nav-service:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .nav-phone { display: flex; align-items: center; gap: 8px; padding-left: 24px; border-left: 1px solid var(--line); }
 .nav-whatsapp { display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; background: var(--green); color: white; transition: transform .25s, background .25s; }
 .nav-whatsapp:hover { transform: translateY(-2px); background: var(--green-dark); }
@@ -336,7 +338,9 @@ h1 em, h2 em { font-family: Georgia, serif; font-weight: 400; }
   .site-header nav { position: fixed; visibility: hidden; opacity: 0; inset: 0; min-height: 100vh; padding: 120px 30px 40px; background: var(--green-dark); color: white; flex-direction: column; align-items: flex-start; gap: 22px; transform: translateY(-12px); transition: .3s; }
   .site-header nav.nav-open { visibility: visible; opacity: 1; transform: none; }
   .site-header nav > a { font-family: var(--font-display); font-size: 28px; }
-  .site-header nav .nav-service { width: 100%; min-height: 58px; padding: 0 20px; border-color: rgba(255,255,255,.2); justify-content: space-between; }
+  .site-header nav .nav-service { min-height: 54px; }
+  .site-header nav .nav-service::after { background: var(--gold); }
+  .site-header nav .nav-service[aria-current], .site-header nav .nav-phone:hover { color: white; }
   .site-header nav .nav-phone { margin-top: auto; padding-left: 0; border: 0; font-size: 18px; }
   .site-header nav .nav-whatsapp { font-family: var(--font-body); font-size: 14px; }
   .section, .pests-band, .amenities-section { padding: 80px 24px; }

@@ -28,7 +28,7 @@ const directions = "https://maps.app.goo.gl/dkVjtrTiGmekdfyz7";
 export default function GuestHousePage() {
   return (
     <main className="site-shell guest-page">
-      <Header />
+      <Header variant="guest" />
 
       <section className="guest-hero">
         <div className="guest-hero-main page-enter">
